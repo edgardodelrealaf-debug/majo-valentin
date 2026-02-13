@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>De Edgardo para Majo 💌</title>
+
+<style>
+:root{
+  --bg:#f6f1e6;
+  --bg2:#efe6d6;
+  --env:#0f2740;
+  --env2:#0b2036;
+  --gold:#c8a45a;
+  --paper:#fbf3e3;
+  --paper2:#f3e8d3;
+  --ink:#1c2430;
+}
+
+/* ===== BODY CON SCROLL HABILITADO ===== */
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),var(--bg2));
+  display:flex;
+  align-items:flex-start; /* antes center */
+  justify-content:center;
+  padding:24px;
+  overflow:auto; /* antes hidden */
+  color:var(--ink);
+}
+
+.wrap{ width:min(680px,100%); }
+
+.badge{
+  background:#fff;
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:14px;
+  margin-bottom:16px;
+  box-shadow:0 8px 20px #00000010;
+}
+
+.card{
+  background:#ffffffcc;
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 18px 60px #00000015;
+}
+
+/* ===== SOBRE ===== */
+.envelope{
+  background:linear-gradient(180deg,var(--env),var(--env2));
+  border-radius:18px;
+  padding:18px;
+  perspective:1200px;
+  max-height:calc(100vh - 60px);
+}
+
+.flap{
+  height:120px;
+  background:linear-gradient(180deg,#163653,#0f2740);
+  border-radius:14px;
+  color:#f5eddc;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transform-origin:top;
+  transition:.8s cubic-bezier(.2,.9,.2,1);
+}
+
+.flap small{opacity:.8}
+
+.open .flap{
+  transform:rotateX(165deg);
+}
+
+/* ===== CARTA ===== */
+.letter{
+  margin-top:16px;
+  opacity:0;
+  transform:translateY(-10px);
+  transition:.6s;
+}
+
+.open .letter{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== CARTA DESDOBLABLE ===== */
+.fold{
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.fold-top{
+  background:linear-gradient(180deg,var(--paper),var(--paper2));
+  padding:14px;
+  transform:rotateX(90deg);
+  transform-origin:top;
+  transition:.8s;
+}
+
+.open .fold-top{
+  transform:rotateX(0deg);
+}
+
+.fold-body{
+  background:linear-gradient(180deg,var(--paper),var(--paper2));
+  padding:24px;
+  max-height:calc(100vh - 280px);
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ===== PREGUNTA GRANDE ===== */
+.question{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(28px,4vw,44px);
+  text-align:center;
+  margin:20px 0;
+}
+
+/* ===== BOTONES ===== */
+.btns{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:12px 16px;
+  border-radius:14px;
+  border:none;
+  cursor:pointer;
+  font-size:15px;
+  box-shadow:0 8px 20px #00000010;
+}
+
+.yes{
+  background:#fff;
+  border:1px solid #c8a45a66;
+}
+
+.primary{
+  background:linear-gradient(135deg,var(--env),#1d4b72);
+  color:#fff;
+}
+
+/* ===== CONTRATO ===== */
+.screen{
+  display:none;
+  margin-top:20px;
+}
+
+.screen.show{
+  display:block;
+}
+
+.contract{
+  background:#fff;
+  padding:16px;
+  border-radius:14px;
+}
+
+.contract .line{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed #c8a45a66;
+}
+
+.sign-area{
+  margin-top:16px;
+}
+
+.sig-box{
+  margin-top:12px;
+  padding:16px;
+  background:#fff;
+  border-radius:12px;
+  border:1px solid #ddd;
+  position:relative;
+  min-height:70px;
+}
+
+.sig-name{
+  font-family:"Brush Script MT","Segoe Script",cursive;
+  font-size:38px;
+  opacity:0;
+  transition:.4s;
+}
+
+.sig-name.show{
+  opacity:1;
+}
+
+.seal{
+  margin-top:12px;
+  display:none;
+  background:#fbf3e3;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<div class="badge">De: <b>Edgardo</b> · Para: <b>Majo</b></div>
+
+<div class="card">
+<div class="envelope" id="env">
+
+<div class="flap" id="flap">
+  Toca aquí para abrir 💌
+  <small>Ábreme con cuidado 😌</small>
+</div>
+
+<div class="letter">
+<div class="fold">
+<div class="fold-top">
+  Para: <b>Majo</b> · De: <b>Edgardo</b>
+</div>
+
+<div class="fold-body">
+
+<h1 class="question">¿Quieres ser mi San Valentín?</h1>
+
+<div class="btns" id="btnsAsk">
+  <button class="yes" id="yes1">Obvio sí 💜</button>
+  <button class="yes" id="yes2">Súper obvio sí 😌</button>
+</div>
+
+<div class="screen" id="contractScreen">
+  <div class="contract">
+    <h3>Contrato oficial ✍️</h3>
+    <div class="line">
+      Yo, Majo (María José), acepto ser el San Valentín de Edgardo
+      por los días 13 y 14 de febrero.
+    </div>
+
+    <div class="sign-area">
+      <button class="primary" id="signBtn">Firmar ✨</button>
+
+      <div class="sig-box">
+        <div class="sig-name" id="sigName">Majo</div>
+      </div>
+
+      <div class="seal" id="seal">
+        ✅ Confirmado: 13 y 14 de febrero
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const env = document.getElementById("env");
+document.getElementById("flap").onclick = () => {
+  env.classList.toggle("open");
+};
+
+function showContract(){
+  document.getElementById("btnsAsk").style.display="none";
+  document.getElementById("contractScreen").classList.add("show");
+}
+
+document.getElementById("yes1").onclick = showContract;
+document.getElementById("yes2").onclick = showContract;
+
+document.getElementById("signBtn").onclick = () => {
+  document.getElementById("sigName").classList.add("show");
+  document.getElementById("seal").style.display="inline-block";
+};
+</script>
+
+</body>
+</html>
